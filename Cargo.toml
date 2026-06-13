@@ -1,0 +1,21 @@
+[package]
+name = "imgclip"
+version = "0.1.0"
+edition = "2021"
+description = "Salin dan tempel gambar lewat clipboard di Linux, lintas X11 dan Wayland"
+license = "MIT"
+readme = "README.md"
+authors = ["Alfattah <alfafauzy31@gmail.com>"]
+repository = "https://github.com/afz07/imgclip"
+homepage = "https://github.com/afz07/imgclip"
+keywords = ["clipboard", "image", "cli", "wayland", "x11"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+# Tanpa dependency eksternal. Jalan B: panggil tool sistem (wl-copy/wl-paste,
+# xclip) sebagai subprocess via std::process::Command.
+
+[profile.release]
+strip = true
+opt-level = "z"
+lto = true
